@@ -38,8 +38,15 @@ void arena_pop(mem_arena* arena, u64 size);
 void arena_pop_to(mem_arena* arena, u64 pos);
 void arena_clear(mem_arena* arena);
 
+#define PUSH_STRUCT(arena, T) (T*)arena_push((arena), sizeof(T), false)
+#define PUSH_STRUCT_Z(arena, T) (T*)arena_push((arena), sizeof(T), true)
+#define PUSH_ARRAY(arena, T, n) (T*)arena_push((arena), sizeof(T) * (n), false)
+#define PUSH_ARRAY_Z(arena, T, n) (T*)arena_push((arena), sizeof(T) * (n), true)
+
 int main(void) {
-    
+    mem_arena* perm_arena = arena_create(MiB(1));
+
+    arena_destroy(perm_arena);
 
     return 0;
 }
